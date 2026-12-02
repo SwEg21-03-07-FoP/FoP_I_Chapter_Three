@@ -1224,7 +1224,7 @@ else {
             Exam grades work the same way: 80 or more is A, 70 or more but less than 80 is B, and so on. <br>
             In this case the default is possibly the grade is F.</p>
 
-        <h3>Case Studies </h3>
+        <h3>(iii) Case studies</h3></h3>
         <h4>1 — Campus Café</h4>
         <div class="grid">
             <div class="card">
@@ -1759,7 +1759,7 @@ Serving Coffee</pre>
                 each pass.
             </div>
             <div class="card">
-                <h3>Event- (condition-) controlled</h3>Repeats until something happens inside the loop. Three common
+                <h3>Event or condition - controlled</h3>Repeats until something happens inside the loop. Three common
                 kinds:<ul>
                     <li><b>Sentinel-controlled:</b> stop when a special value (not a valid data value) is entered.</li>
                     <li><b>End-of-file controlled:</b> stop when there is no more data to read.</li>
@@ -1767,18 +1767,22 @@ Serving Coffee</pre>
                 </ul>
             </div>
         </div>
-        <p>C++ provides three loop statements: <code>for</code>, <code>while</code>, and <code>do-while</code>.</p>
-        <h2 id="for">1) The for loop</h2>
+        <p>C++ provides three loop statements primarily: <code>for</code>, <code>while</code>, and <code>do-while</code>.
+        <br>However, a <code>Range-Based for Loop</code> was introduced in C++11 and used to iterate directly over elements
+            in a collection like an array</p>
+
+        <h2 id="for">3.4.1. The <code><b>for loop</b></code> statement</h2>
         
         <ul>
             <li>Best suited to count-controlled loops: it has dedicated places for the counter’s start, test, and
                 update.</li>
         </ul>
-        <h3>Syntax</h3>
-        <pre>for (initialization; condition; update)
-{
+        <h3>(i) Syntax</h3>
+        <pre>
+for (initialization; condition; update){
     statement(s);
-}</pre>
+}
+</pre>
         <div class="lab">What each part means</div>
         <ul>
             <li><code>initialization</code> runs once, before the loop starts (usually declares and sets a counter).
@@ -1790,10 +1794,15 @@ Serving Coffee</pre>
                 deliberately infinite loop.</li>
         </ul>
         <div class="tip"><b>In one sentence</b>Repeat a known number of times, with the counter built in.</div>
-        <h3>Everyday analogy</h3>
-        <p>Climbing 10 stairs, or running 4 laps of a track. You know the count in advance and you count as you
-            go.</p>
-        <h3>Case study 1 — Campus Café</h3>
+        <h3>(ii) Everyday Analogy</h3>
+        <p class="card">
+            Climbing 10 stairs, or running 4 laps of a track.<br>
+            You know the count in advance and you count as you
+            go.
+        </p>
+
+        <h3>(iii) Case Studies</h3>
+        <h4>1 — Campus Café</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -1805,6 +1814,7 @@ Serving Coffee</pre>
     prepare cup</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="16 -4 308 421" width="308" role="img"
                 aria-label="Flowchart: for loop, prepare 12 cups" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -1844,7 +1854,8 @@ Serving Coffee</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Case study 2 — City Bus Terminal</h3>
+
+        <h4>2 — City Bus Terminal</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -1857,6 +1868,7 @@ Serving Coffee</pre>
     check tyre</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="16 -4 308 421" width="308" role="img"
                 aria-label="Flowchart: for loop, check 6 tyres" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -1897,7 +1909,7 @@ Serving Coffee</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Example: complete code</h3>
+        <h3>Example: Complete Code</h3>
         <p class="rem" style="color:var(--mu)">This program codes the Campus Café scenario above. Compile it, run it,
             and compare with the sample run.</p>
         <pre>#include &lt;iostream&gt;
@@ -1927,16 +1939,16 @@ All cups prepared.</pre>
 {
     // runs 50 times: i counts up, j counts down, they meet at 50
 }</pre>
-        <h2 id="while">2) The while loop</h2>
+        <h2 id="while">3.4.2. The <code><b>while loop</b></code>Statement</h2>
         
         <ul>
             <li>Repeats a statement <b>while</b> a condition holds.</li>
             <li>The condition is tested <b>before</b> each pass (test-first), so the body may run <b>zero times</b>.
             </li>
         </ul>
-        <h3>Syntax</h3>
-        <pre>while (expression)
-{
+        <h3>(i) Syntax</h3>
+        <pre>
+while (boolean expression){
     statement(s);
 }</pre>
         <div class="lab">What each part means</div>
@@ -1949,10 +1961,12 @@ All cups prepared.</pre>
         </ul>
         <div class="tip"><b>In one sentence</b>Repeat while a condition holds; the test comes first, so it may run zero
             times.</div>
-        <h3>Everyday analogy</h3>
-        <p>Fill a bucket while it is not full. If the bucket is already full, you do not pour at all. The check
-            happens <b>before</b> each pour.</p>
-        <h3>Case study 1 — Campus Café</h3>
+        <h3>(ii) Everyday Analogy</h3>
+        <p class="card">
+            Fill a bucket while it is not full. If the bucket is already full, you do not pour at all. 
+            The check happens <b>before</b> each pour.
+        </p>
+        <h3>(iii) Case studies</h3></h3>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -1965,6 +1979,7 @@ All cups prepared.</pre>
 close the counter</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="6 -2 338 346" width="338" role="img"
                 aria-label="Flowchart: while loop, serve the queue" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2000,7 +2015,8 @@ close the counter</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Case study 2 — City Bus Terminal</h3>
+
+        <h4>2 — City Bus Terminal</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2015,6 +2031,7 @@ close the counter</pre>
 close the door</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="6 -2 368 411" width="368" role="img"
                 aria-label="Flowchart: while loop, board passengers" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2056,7 +2073,7 @@ close the door</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Example: complete code</h3>
+        <h3>Example: Complete Code</h3>
         <p class="rem" style="color:var(--mu)">This program codes the Campus Café scenario above. Compile it, run it,
             and compare with the sample run.</p>
         <pre>#include &lt;iostream&gt;
@@ -2163,16 +2180,18 @@ Counter closed. Served: 3</pre>
             </table>
         </div>
         <div class="tip"><b>Every loop must have an exit</b>Somewhere inside the body, something must eventually make
-            the condition false — here, <code>++i</code>. Forgetting this gives an <b>infinite loop</b>.</div>
-        <h2 id="dowhile">3) The do-while loop</h2>
+            the condition false — here, <code>++i</code>. Forgetting this gives an <b>infinite loop</b>.
+        </div>
+
+        <h2 id="dowhile">3.4.3. The <code><b>do-while loop</b></code>Statement</h2>
         
         <ul>
             <li>Like <code>while</code>, but the condition is checked <b>after</b> the body runs.</li>
             <li>The body always executes <b>at least once</b>, even if the condition is false from the start.</li>
         </ul>
-        <h3>Syntax</h3>
-        <pre>do
-{
+        <h3>(i) Syntax</h3>
+        <pre>
+do {
     statement(s);
 } while (expression);</pre>
         <div class="lab">What each part means</div>
@@ -2182,10 +2201,13 @@ Counter closed. Served: 3</pre>
             <li>Note the semicolon after <code>while (expression)</code> — easy to forget.</li>
         </ul>
         <div class="tip"><b>In one sentence</b>Run the body first, then test; it always runs at least once.</div>
-        <h3>Everyday analogy</h3>
-        <p>Taste the soup, then decide whether it needs more salt. You must taste <b>at least once</b>. An ATM
-            asks for your PIN at least once, then asks again while it is wrong.</p>
-        <h3>Case study 1 — Campus Café</h3>
+        <h3>(ii) Everyday Analogy</h3>
+        <p class="card">
+            Taste the soup, then decide whether it needs more salt. You must taste <b>at least once</b>. 
+            An ATM asks for your PIN at least once, then asks again while it is wrong.
+        </p>
+        <h3>(iii) Case studies</h3></h3>
+        <h4>1 — Campus Café</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2201,6 +2223,7 @@ while answer is yes
 print the bill</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="57.8 -4 296.2 328" width="296.2" role="img"
                 aria-label="Flowchart: do-while loop, anything else" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2236,7 +2259,8 @@ print the bill</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">Yes</text>
             </svg></div>
-        <h3>Case study 2 — City Bus Terminal</h3>
+
+        <h4>2 — City Bus Terminal</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2253,6 +2277,7 @@ while anyone is missing
 depart</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="38.8 -4 335.2 328" width="335.2" role="img"
                 aria-label="Flowchart: do-while loop, departure call" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2288,7 +2313,7 @@ depart</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">Yes</text>
             </svg></div>
-        <h3>Example: complete code</h3>
+        <h3>Example: Complete Code</h3>
         <p class="rem" style="color:var(--mu)">This program codes the Campus Café scenario above. Compile it, run it,
             and compare with the sample run.</p>
         <pre>#include &lt;iostream&gt;
@@ -2368,19 +2393,23 @@ do {
 // output: (1,1) (1,2) (1,3) (2,1) (2,2) (2,3) (3,1) (3,2) (3,3)</pre>
         <div class="tip"><b>Scope in nested loops</b>A loop counter declared with <code>for (int i = ...)</code> exists
             only inside that loop. Two different loops — even nested ones — may each declare their own variable named
-            <code>i</code> without clashing, because each <code>i</code>’s scope is its own loop.</div>
+            <code>i</code> without clashing, because each <code>i</code>’s scope is its own loop.
+        </div>
+
         <h2 id="jumpintro">3.5 Jump statements</h2>
         <p>Jump statements interrupt the normal flow of a loop, switch, or function: <code>break</code>,
             <code>continue</code>, and (inside <code>main</code>) <code>return</code>. C++ also has <code>goto</code>,
-            which is explained but discouraged.</p>
-        <h2 id="break">break: leave the loop (or switch) now</h2>
+            which is explained but discouraged.
+        </p>
+
+        <h2 id="break">3.5.1. The <code><b>break</b></code>break Statement</h2>
         
         <ul>
             <li>Inside a loop, <code>break</code> <b>exits the loop immediately</b>, even if its condition has not
                 become false.</li>
             <li>Also used inside <code>switch</code>, where it stops fall-through into the next case.</li>
         </ul>
-        <h3>Syntax</h3>
+        <h3>(i) Syntax</h3>
         <pre>break;</pre>
         <div class="lab">What each part means</div>
         <ul>
@@ -2388,11 +2417,17 @@ do {
             <li>Affects only the <b>nearest enclosing</b> loop or switch; using it anywhere else is an error.</li>
             <li>Execution continues with the statement immediately <b>after</b> the loop or switch.</li>
         </ul>
-        <div class="tip"><b>In one sentence</b>Leave the loop or switch immediately.</div>
-        <h3>Everyday analogy</h3>
-        <p>A fire alarm: you leave the building immediately, not after finishing your work. Or searching for
-            your friend in the cafeteria: stop looking once you find them.</p>
-        <h3>Case study 1 — Campus Café</h3>
+    
+        <div class="tip"><b>In one sentence</b>Leave the loop or switch immediately (now).</div>
+    
+        <h3>(ii) Everyday Analogy</h3>
+        <p class="card">
+            A fire alarm: you leave the building immediately, not after finishing your work. <br>
+            Or searching for your friend in the cafeteria: stop looking once you find them.
+        </p>
+
+        <h3>(iii) Case studies</h3></h3>
+        <h4>1 — Campus Café</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2406,6 +2441,7 @@ do {
     serve customer</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="1 -2 343 446" width="343" role="img"
                 aria-label="Flowchart: break, stop serving" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2454,7 +2490,7 @@ do {
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Case study 2 — City Bus Terminal</h3>
+        <h4>2 — City Bus Terminal</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2469,6 +2505,7 @@ do {
     board passenger</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="1 -2 353 446" width="353" role="img"
                 aria-label="Flowchart: break, bus is full" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2517,7 +2554,7 @@ do {
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Example: complete code</h3>
+        <h3>Example: Complete Code</h3>
         <p class="rem" style="color:var(--mu)">This program codes the Campus Café scenario above. Compile it, run it,
             and compare with the sample run.</p>
         <pre>#include &lt;iostream&gt;
@@ -2571,14 +2608,15 @@ Closing stock: 1</pre>
                 </tr>
             </table>
         </div>
-        <h2 id="continue">continue: skip this round, keep looping</h2>
+
+        <h2 id="continue">3.5.2. The <code><b>continue</b></code>Statement </h2>
         
         <ul>
             <li><code>continue</code> skips the rest of the <b>current</b> pass and jumps straight to the next one.</li>
             <li>In a for loop that means jumping to the update expression; in while/do-while, to the condition test.
             </li>
         </ul>
-        <h3>Syntax</h3>
+        <h3>(i) Syntax</h3>
         <pre>continue;</pre>
         <div class="lab">What each part means</div>
         <ul>
@@ -2586,10 +2624,15 @@ Closing stock: 1</pre>
             <li>In <b>nested</b> loops, continue applies only to the <b>innermost</b> loop that contains it.</li>
             <li>The loop itself keeps running; only the rest of that one pass is skipped.</li>
         </ul>
-        <div class="tip"><b>In one sentence</b>Skip the rest of this pass and go straight to the next one.</div>
-        <h3>Everyday analogy</h3>
-        <p>Skipping a song on a playlist: you do not stop the music, you just move to the next song.</p>
-        <h3>Case study 1 — Campus Café</h3>
+        <div class="tip"><b>In one sentence</b>Skip the rest of this round, and go straight to the next iteration, keep looping.</div>
+
+        <h3>(ii) Everyday Analogy</h3>
+        <p class="card">
+            Skipping a song on a playlist: you do not stop the music, you just move to the next song.
+        </p>
+
+        <h3>(iii) Case studies</h3></h3>
+        <h4>1 — Campus Café</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2603,6 +2646,7 @@ Closing stock: 1</pre>
     serve customer</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="1 -2 368 446" width="368" role="img"
                 aria-label="Flowchart: continue, skip a customer" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2651,7 +2695,7 @@ Closing stock: 1</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Case study 2 — City Bus Terminal</h3>
+        <h4>2 — City Bus Terminal</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2667,6 +2711,7 @@ Closing stock: 1</pre>
     board passenger</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="1 -2 368 446" width="368" role="img"
                 aria-label="Flowchart: continue, no ticket" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2715,7 +2760,7 @@ Closing stock: 1</pre>
                     font-family="system-ui,sans-serif" fill="var(--ac,#1f5f8b)"
                     style="paint-order:stroke;stroke:var(--bg,#fafaf7);stroke-width:4px">No</text>
             </svg></div>
-        <h3>Example: complete code</h3>
+        <h3>Example: Complete Code</h3>
         <p class="rem" style="color:var(--mu)">This program codes the Campus Café scenario above. Compile it, run it,
             and compare with the sample run.</p>
         <pre>#include &lt;iostream&gt;
@@ -2777,14 +2822,15 @@ Valid orders: 4, total: 200.00 birr</pre>
                 </tr>
             </table>
         </div>
-        <h2 id="return">return: finish the job and hand back a result</h2>
+
+        <h2 id="return">3.5.3 The <code><b>return</b></code>Statement</h2>
         
         <ul>
             <li><code>return</code> ends the current function immediately.</li>
             <li>Inside <code>main</code>, it ends the whole program; the value given is the program’s exit code (Chapter
                 2: 0 for normal, non-zero for abnormal).</li>
         </ul>
-        <h3>Syntax</h3>
+        <h3>(i) Syntax</h3>
         <pre>return expression;</pre>
         <div class="lab">What each part means</div>
         <ul>
@@ -2794,10 +2840,16 @@ Valid orders: 4, total: 200.00 birr</pre>
                 run.</li>
             <li>Unlike break and continue, return can carry a <b>value</b> back to whoever called the function.</li>
         </ul>
-        <div class="tip"><b>In one sentence</b>End the function now, optionally handing back a value.</div>
-        <h3>Everyday analogy</h3>
-        <p>You hand in your exam paper and leave. The job is finished and you give something back.</p>
-        <h3>Case study 1 — Campus Café</h3>
+        <div class="tip"><b>In one sentence</b>End the execution (finish the job) now, and optionally handing back a result if any.</div>
+        <h3>(ii) Everyday Analogy</h3>
+
+        <p class="card">
+            You hand in your exam paper and leave. <br>
+            The job is finished and you give something back.
+        </p>
+
+        <h3>(iii) Case studies</h3></h3>
+        <h4>1 — Campus Café</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2809,6 +2861,7 @@ Valid orders: 4, total: 200.00 birr</pre>
 return the total</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="16 -4 288 216" width="288" role="img"
                 aria-label="Flowchart: return, hand over the report" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2831,7 +2884,7 @@ return the total</pre>
                     height="36" rx="18" /><text x="160" y="181" text-anchor="middle" dominant-baseline="central"
                     font-size="14" font-family="system-ui,sans-serif" fill="var(--fg,#1d2433)">Job finished</text>
             </svg></div>
-        <h3>Case study 2 — City Bus Terminal</h3>
+        <h4>2 — City Bus Terminal</h4>
         <div class="grid">
             <div class="card">
                 <h3>Problem description</h3>
@@ -2845,6 +2898,7 @@ return the total</pre>
 return the total</pre>
             </div>
         </div>
+        <div class="lab" style="margin-top: 3%;"><b>Flowchart</b></div>
         <div class="fcw"><svg class="fc" viewBox="8.4 -4 303.2 216" width="303.2" role="img"
                 aria-label="Flowchart: return, hand over the total" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="var(--ac,#1f5f8b)" stroke-width="2" stroke-linejoin="round">
@@ -2866,7 +2920,7 @@ return the total</pre>
                     height="36" rx="18" /><text x="160" y="181" text-anchor="middle" dominant-baseline="central"
                     font-size="14" font-family="system-ui,sans-serif" fill="var(--fg,#1d2433)">Trip finished</text>
             </svg></div>
-        <h3>Example: complete code</h3>
+        <h3>Example: Complete Code</h3>
         <p class="rem" style="color:var(--mu)">This program codes the Campus Café scenario above. Compile it, run it,
             and compare with the sample run.</p>
         <pre>#include &lt;iostream&gt;
@@ -2920,14 +2974,15 @@ Error: the order must be at least 1 cup.</pre>
                 </tr>
             </table>
         </div>
-        <h2 id="goto">The goto statement (avoid)</h2>
+
+        <h2 id="goto">3.5.4. The <code><b>goto (avoid)</b></code> Statement </h2>
         
         <ul>
             <li><code>goto</code> jumps unconditionally to a labeled point in the same function.</li>
             <li>Neither case study uses goto — every example that uses it can be rewritten with a loop, and should be.
             </li>
         </ul>
-        <h3>Syntax</h3>
+        <h3>(i) Syntax</h3>
         <pre>goto label;
 ...
 label:
@@ -2969,13 +3024,14 @@ cout &lt;&lt; "FIRE!" &lt;&lt; endl;</pre>
                 </tr>
             </table>
         </div>
-        <h2 id="terminate">Ending a program immediately: exit and abort</h2>
+
+        <h2 id="terminate">The <code><b>exit and abort</b></code> </h2>
         <ul>
             <li>return (just discussed) only ends the <b>current function</b> — in main, that ends the program.
                 Sometimes a program needs to stop immediately from <b>inside some other function</b>, for example right
                 after an unrecoverable error.</li>
         </ul>
-        <h3>Syntax</h3>
+        <h3>(i) Syntax</h3>
         <pre>exit(code);         // ends the program immediately, from anywhere
 abort();            // ends the program abnormally, usually after a fatal error</pre>
         <div class="lab">What each part means</div>
@@ -2986,6 +3042,9 @@ abort();            // ends the program abnormally, usually after a fatal error<
             <li><code>abort();</code> ends the program at once, signalling a serious, unrecoverable error; it takes no
                 exit code.</li>
         </ul>
+        
+        <div class="tip"><b>In one sentence</b> They end a program immediately.</div>
+
         <h3>Example</h3>
         <pre>if (errorCount &gt; 10) {
     cout &lt;&lt; "too many errors" &lt;&lt; endl;
@@ -3016,7 +3075,8 @@ abort();            // ends the program abnormally, usually after a fatal error<
                 </tr>
             </table>
         </div>
-        <h2 id="fmtio">3.7 Formatted input/output (revision)</h2>
+
+        <h2 id="fmtio">3.6 Formatted Input/Output (Revision)</h2>
         <p>From Chapter 2, with <code>&lt;iomanip&gt;</code>:</p>
         <div class="tw">
             <table>
@@ -3055,7 +3115,8 @@ cout &lt;&lt; fixed &lt;&lt; setprecision(4);
 cout &lt;&lt; pi &lt;&lt; endl;                          // 3.1416
 cout &lt;&lt; "|" &lt;&lt; setw(10) &lt;&lt; pi &lt;&lt; "|" &lt;&lt; endl; // right-aligned in a 10-wide field
 cout &lt;&lt; boolalpha &lt;&lt; (pi &gt; 3) &lt;&lt; endl;        // true</pre>
-        <h2 id="choose2">Choosing the right construct: quick guide</h2>
+        
+    <h2 id="choose2">3.7. Choosing the Right Construct: A Quick Guide</h2>
         <div class="tw">
             <table>
                 <tr>
@@ -3100,7 +3161,8 @@ cout &lt;&lt; boolalpha &lt;&lt; (pi &gt; 3) &lt;&lt; endl;        // true</pre>
                 </tr>
             </table>
         </div>
-        <h2 id="mis">Common misconceptions and how to answer them</h2>
+
+        <h2 id="mis">3.8. Common Misconceptions and How to Fix them</h2>
         <div class="tw">
             <table>
                 <tr>
@@ -3160,11 +3222,13 @@ cout &lt;&lt; boolalpha &lt;&lt; (pi &gt; 3) &lt;&lt; endl;        // true</pre>
                 </tr>
             </table>
         </div>
-        <h2 id="practice">Practice: try it yourself</h2>
+
+        <h2 id="practice">3.9. Practice Exercises: Try it Yourself</h2>
         <p>Answer first. For <b>predict the output</b> items, type exactly what the program prints. For <b>write it</b>
             items, type your code, then submit to reveal the model solution.</p>
         <div id="ex"></div>
-        <h2 id="gloss">Glossary</h2>
+
+        <h2 id="gloss">3.10. Glossary</h2>
         <dl>
             <dt>Flow of control</dt>
             <dd>The order in which a program’s statements execute.</dd>
@@ -3190,14 +3254,16 @@ cout &lt;&lt; boolalpha &lt;&lt; (pi &gt; 3) &lt;&lt; endl;        // true</pre>
             <dt>Nested loop</dt>
             <dd>A loop placed inside another loop.</dd>
         </dl>
-        <h2 id="checku">Check Understanding (Interactive)</h2>
+
+        <h2 id="checku">3.11. Check Your Understanding (Interactive)</h2>
 			<p>
 				<b>Case Study:</b> a weekend football tournament that runs from the referee's room and the touchline. 
                 Read each one of the scenario on its own and determine which construct fits.
 			</p>
 			<p class="msg" id="clsscore"></p>
 			<div id="cls"></div>
-			<h2 id="check">Self-check quiz</h2>
+
+			<h2 id="check">3.12. Self-check Quiz</h2>
 			<p>Pick an answer. You will see at once whether it is right, and why.</p>
 			<div class="qz">
 				<p class="msg" id="score"></p>
