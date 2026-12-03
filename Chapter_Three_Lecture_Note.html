@@ -1751,15 +1751,25 @@ Serving Coffee</pre>
 }</pre>
 
         <h2 id="loopintro">3.4 Looping</h2>
-        <p>A loop repeats a block of statements. There are two ways to know when a loop has repeated enough:</p>
+        <p> Looping statements are control structures in programming that allow a program to execute a block of code repeatedly 
+            as long as a specified condition is satisfied. </p>
+        <p>
+            Instead of writing the same instructions multiple times, programmers use loops to automate repetitive tasks, 
+            reduce code duplication, and make programs more efficient.
+            <br>
+            In simple terms, a loop tells a computer to repeat a particular task until a specified condition is met.
+        </p>
+        <p>            
+            There are two ways to know when a loop has repeated enough:
+        </p>
         <div class="grid">
             <div class="card">
-                <h3>Count-controlled</h3>You know in advance exactly how many repeats are needed. Needs: an
+                <h3>(i) Count-controlled</h3>You know in advance exactly how many repeats are needed. Needs: an
                 <b>initialization</b> of a counter, a <b>test</b> of the counter, and an <b>update</b> of the counter
                 each pass.
             </div>
             <div class="card">
-                <h3>Event or condition - controlled</h3>Repeats until something happens inside the loop. Three common
+                <h3>(ii) Event or condition - controlled</h3>Repeats until something happens inside the loop. Three common
                 kinds:<ul>
                     <li><b>Sentinel-controlled:</b> stop when a special value (not a valid data value) is entered.</li>
                     <li><b>End-of-file controlled:</b> stop when there is no more data to read.</li>
@@ -1773,10 +1783,12 @@ Serving Coffee</pre>
 
         <h2 id="for">3.4.1. The <code><b>for loop</b></code> statement</h2>
         
-        <ul>
-            <li>Best suited to count-controlled loops: it has dedicated places for the counter’s start, test, and
-                update.</li>
-        </ul>
+        <p>
+            Used when the number of repetitions is known or determined in advance. 
+            It is best suited to count-controlled loops.
+            As you can understand from its syntax provided below, it has dedicated places for the counter’s start, test, and
+                update.
+        </p>
         <h3>(i) Syntax</h3>
         <pre>
 for (initialization; condition; update){
@@ -1934,18 +1946,18 @@ Cup 3 ready
 Cup 4 ready
 All cups prepared.</pre>
         <h3>The comma operator in for</h3>
-        <p>You may pack more than one expression into the init or update part using the comma operator:</p>
+        <p>You may pack more than one expression into the <b>init or update</b> part using the comma operator:</p>
         <pre>for (int i = 0, j = 100; i != j; i++, j--)
 {
     // runs 50 times: i counts up, j counts down, they meet at 50
 }</pre>
         <h2 id="while">3.4.2. The <code><b>while loop</b></code>Statement</h2>
         
-        <ul>
-            <li>Repeats a statement <b>while</b> a condition holds.</li>
-            <li>The condition is tested <b>before</b> each pass (test-first), so the body may run <b>zero times</b>.
-            </li>
-        </ul>
+        <p>
+            This loop statement is used when the number of repetitions is not known in advance. 
+            The loop continues (repeats executing a statement / block) as long as the condition is true.
+            <br>The condition is tested first <b>before</b> the execution of the body (test-first), so the body may run <b>zero times</b>.
+        </p>
         <h3>(i) Syntax</h3>
         <pre>
 while (boolean expression){
@@ -2185,10 +2197,11 @@ Counter closed. Served: 3</pre>
 
         <h2 id="dowhile">3.4.3. The <code><b>do-while loop</b></code>Statement</h2>
         
-        <ul>
-            <li>Like <code>while</code>, but the condition is checked <b>after</b> the body runs.</li>
-            <li>The body always executes <b>at least once</b>, even if the condition is false from the start.</li>
-        </ul>
+        <p>
+           It is similar to the while loop, but the condition is checked <b>after</b> the body runs. 
+           The body always executes <b>at least once</b> before the condition is checked, 
+           even if the condition is false from the start.</li>
+        </p>
         <h3>(i) Syntax</h3>
         <pre>
 do {
@@ -2403,11 +2416,11 @@ do {
         </p>
 
         <h2 id="break">3.5.1. The <code><b>break</b></code>break Statement</h2>
-        
+        This jumping statement has two uses:
         <ul>
-            <li>Inside a loop, <code>break</code> <b>exits the loop immediately</b>, even if its condition has not
+            <li>Inside a loop, used to exits the loop immediately</b>, even if its condition has not
                 become false.</li>
-            <li>Also used inside <code>switch</code>, where it stops fall-through into the next case.</li>
+            <li>Inside the <code>switch</code> used to stops the matching check fall-through into the next case.</li>
         </ul>
         <h3>(i) Syntax</h3>
         <pre>break;</pre>
@@ -2611,11 +2624,10 @@ Closing stock: 1</pre>
 
         <h2 id="continue">3.5.2. The <code><b>continue</b></code>Statement </h2>
         
-        <ul>
-            <li><code>continue</code> skips the rest of the <b>current</b> pass and jumps straight to the next one.</li>
-            <li>In a for loop that means jumping to the update expression; in while/do-while, to the condition test.
-            </li>
-        </ul>
+        <p>
+            The <code>continue</code> statement skips the rest of the <b>current</b> pass and jumps straight to the next one.
+            In a for loop that means jumping to the <b>update expression</b> and in while/do-while, to the condition test.
+        </p>
         <h3>(i) Syntax</h3>
         <pre>continue;</pre>
         <div class="lab">What each part means</div>
@@ -2825,11 +2837,10 @@ Valid orders: 4, total: 200.00 birr</pre>
 
         <h2 id="return">3.5.3 The <code><b>return</b></code>Statement</h2>
         
-        <ul>
-            <li><code>return</code> ends the current function immediately.</li>
-            <li>Inside <code>main</code>, it ends the whole program; the value given is the program’s exit code (Chapter
-                2: 0 for normal, non-zero for abnormal).</li>
-        </ul>
+        <p>
+            The <code>return</code> statement ends the current function execution immediately.
+            Inside the <code>main</code> block, it ends the whole program; the value given is the program’s exit code.
+        </p>
         <h3>(i) Syntax</h3>
         <pre>return expression;</pre>
         <div class="lab">What each part means</div>
@@ -2977,11 +2988,9 @@ Error: the order must be at least 1 cup.</pre>
 
         <h2 id="goto">3.5.4. The <code><b>goto (avoid)</b></code> Statement </h2>
         
-        <ul>
-            <li><code>goto</code> jumps unconditionally to a labeled point in the same function.</li>
-            <li>Neither case study uses goto — every example that uses it can be rewritten with a loop, and should be.
-            </li>
-        </ul>
+        <p>
+            The <code>goto</code> statement jumps unconditionally to a labeled point in the same function.
+        </p>
         <h3>(i) Syntax</h3>
         <pre>goto label;
 ...
@@ -3026,11 +3035,11 @@ cout &lt;&lt; "FIRE!" &lt;&lt; endl;</pre>
         </div>
 
         <h2 id="terminate">The <code><b>exit and abort</b></code> </h2>
-        <ul>
-            <li>return (just discussed) only ends the <b>current function</b> — in main, that ends the program.
-                Sometimes a program needs to stop immediately from <b>inside some other function</b>, for example right
-                after an unrecoverable error.</li>
-        </ul>
+        <p>
+            The <code>return</code> (discussed earlier) only ends the <b>current function</b> — in main, that ends the program.
+            Sometimes a program needs to stop immediately from <b>inside some other function</b>, for example right
+            after an unrecoverable error.</code>
+        </p>
         <h3>(i) Syntax</h3>
         <pre>exit(code);         // ends the program immediately, from anywhere
 abort();            // ends the program abnormally, usually after a fatal error</pre>
