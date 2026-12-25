@@ -398,6 +398,7 @@
                 Q.forEach(function (q) { html += '<li><span class="qtag ' + (q[0] === 'Easy' ? 'easy' : q[0] === 'Medium' ? 'medium' : 'hard') + '">' + q[0] + '</span> <code>' + esc(q[2]) + '</code></li>' });
                 k.innerHTML = html + '</ol>'; k.hidden = false; b.textContent = 'Hide answer key'
             }
+            window.filter = filter; window.toggleKey = toggleKey;
             build()
         })();</script>
 </body>
